@@ -7,7 +7,7 @@ The project comes equipped with both a standalone visual developer test widget (
 ---
 
 ### 🚀 Key Capabilities
-* 💡 **Automated Self-Healing:** Instantly heals broken UI selectors, preventing test suite failures and minimizing manual script maintenance overhead.
+* 💡 **Automated Self-Healing:** Instantly heals broken UI selectors, preventing Chrome extensions and automation engines from breaking, and eliminating manual locator maintenance.
 * ⚡ **99% Reliability:** Combines fuzzy tag matching, Advanced Levenshtein scoring, and obfuscated class filtering to guarantee continuous automation execution.
 * 🤖 **AI-Powered Auditing:** Native integration with Gemini AI (`gemini-2.5-flash`) for conceptual and semantic role validation of resolved DOM elements.
 * 📦 **Zero-Dependency Architecture:** Engineered with pure ES6+ Vanilla JS, context isolation, and WeakRef caching to ensure zero page memory leaks or CPU overhead.
@@ -53,6 +53,25 @@ To achieve ultimate correctness, the platform provides a semantic validation lay
 
 ### 7. Non-Recursive Shadow DOM & Same-Origin Iframe Penetration
 Modern component architectures heavily rely on Shadow DOM trees, which hide elements from standard query selectors. kd-selector-heal implements a stack-based, non-recursive traversal algorithm that seamlessly penetrates nested Shadow DOM roots and Same-Origin iframes, ensuring zero boundary limits without the risk of stack overflow errors.
+
+---
+
+## 🔄 Core Workflows & Healing Process
+
+kd-selector-heal adapts to your automation phase, offering two distinct operating workflows:
+
+### 1. Zero-JSON Bootstrap (Healing Legacy Selectors)
+If you don't have a fingerprint configuration package yet, you can feed your legacy, broken selectors directly into the engine:
+* Paste your broken selectors in JSON/Object format into the Sandbox Widget or pass them via console using `kd_interactiveHealer.kd_bootstrap({ selectors })`.
+* The engine performs a real-time candidate search using tag-fuzzying, string similarities, and sibling context.
+* It displays visual badge overlays with computed confidence scores. If a match is incorrect or low-confidence, use the manual crosshair tool to click and map the correct element.
+* Click **Export Config** to download the compiled multi-dimensional fingerprint JSON package.
+
+### 2. Autonomous Runtime Healing (Continuous Locator Security)
+Once you have generated and loaded the fingerprint package:
+* The system monitors the DOM at runtime. If a selector breaks due to class changes, structural migrations, or tag prefixes in future deployments, the self-healing algorithm takes over.
+* It uses the saved multi-dimensional fingerprint (layout ratios, ARIA roles, SVG paths, attributes, and relative spatial sibling distances) to dynamically locate the target element.
+* The system heals itself transparently in the background, allowing your Chrome extension or web automation scripts to run uninterrupted.
 
 ---
 
